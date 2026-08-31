@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <!-- script file -->
+     <script src="./script.js"></script>
+
+     <!-- flowbite -->
+      <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon"
+        href="https://listimg.pinclipart.com/picdir/s/499-4998359_leaves-clipart-green-tea-leaf-leaves-green-tea.png"
+        type="image/x-icon">
+</head>
+<body>
+
+
+<!-- Top Navigation -->
+<nav class="fixed top-0 z-50 w-full border-b border-gray-200 bg-white">
+  <div class="px-3 py-3 lg:px-5 lg:pl-3">
+    <div class="flex items-center justify-between">
+      <!-- Logo and mobile menu button -->
+      <div class="flex items-center">
+        <button
+          type="button"
+          class="rounded-lg p-2 text-sm text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 sm:hidden"
+          data-drawer-target="top-bar-sidebar"
+          data-drawer-toggle="top-bar-sidebar"
+          aria-controls="top-bar-sidebar"
+        >
+          <span class="sr-only">Open sidebar</span>
+
+          <svg
+            class="h-6 w-6"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h10"
+            />
+          </svg>
+        </button>
+
+        <a href="dashboard.html" class="ml-2 flex items-center md:mr-24">
+          <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white">
+            📱
+          </div>
+
+          <span class="ml-3 self-center whitespace-nowrap text-xl font-semibold text-gray-900">
+            Budget Calculator
+          </span>
+        </a>
+      </div>
+
+      <!-- User profile dropdown -->
+      <div class="flex items-center">
+        <div class="relative ml-3">
+          <button
+            id="user-menu-button"
+            type="button"
+            class="flex rounded-full bg-gray-800 text-sm focus:outline-none focus:ring-4 focus:ring-gray-300"
+            data-dropdown-toggle="dropdown-user"
+            aria-expanded="false"
+          >
+            <span class="sr-only">Open user menu</span>
+
+            <img
+              class="h-9 w-9 rounded-full object-cover"
+              src="https://flowbite.com/docs/images/people/profile-picture-5.jpg"
+              alt="User profile"
+            />
+          </button>
+
+          <div
+            id="dropdown-user"
+            class="z-50 hidden w-48 divide-y divide-gray-100 rounded-lg bg-white shadow-lg"
+          >
+            <div class="px-4 py-3">
+              <p class="text-sm font-medium text-gray-900" data-user-name>
+                User Name
+              </p>
+
+              <p class="truncate text-sm text-gray-500" data-user-email>
+                user@email.com
+              </p>
+            </div>
+
+            <ul class="py-2 text-sm text-gray-700">
+              <li>
+                <a
+                  href="dashboard.html"
+                  class="block px-4 py-2 hover:bg-gray-100"
+                >
+                  Dashboard
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="./history.html"
+                  class="block px-4 py-2 hover:bg-gray-100"
+                >
+                  Transaction history
+                </a>
+              </li>
+
+              <li>
+                <button
+                  type="button"
+                  onclick="logout()"
+                  class="block w-full px-4 py-2 text-left text-red-600 hover:bg-red-50"
+                >
+                  Sign out
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Sidebar -->
+<aside
+  id="top-bar-sidebar"
+  class="fixed left-0 top-16 z-40 h-[calc(100vh-4rem)] w-64 -translate-x-full border-r border-gray-200 bg-white transition-transform sm:translate-x-0"
+  aria-label="Sidebar"
+>
+  <div class="flex h-full flex-col px-3 py-5">
+    <p class="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+      Budget menu
+    </p>
+
+    <ul class="space-y-2">
+      <li>
+        <a
+          href="dashboard.html"
+          class="flex items-center rounded-lg bg-indigo-50 px-3 py-2.5 font-medium text-indigo-700"
+        >
+          <span class="mr-3">⌂</span>
+          Dashboard
+        </a>
+      </li>
+
+    
+
+      <li>
+        <a
+          href="./history.html"
+          class="flex items-center rounded-lg px-3 py-2.5 font-medium text-gray-700 hover:bg-gray-100 hover:text-indigo-600"
+        >
+          <span class="mr-3">▤</span>
+          Transaction history
+        </a>
+      </li>
+    </ul>
+  </div>
+</aside>
+
+<!-- Dashboard Content: use only this one main element -->
+<main class="min-h-screen bg-slate-50 p-4 pt-20 sm:ml-64 sm:p-8 sm:pt-24">
+  <section class="min-h-screen bg-slate-100 p-5 sm:p-8">
+  <div class="mx-auto max-w-6xl">
+    <!-- Welcome Section -->
+    <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <p class="text-sm font-semibold text-indigo-600">Budget Dashboard</p>
+
+        <h1 class="mt-1 text-3xl font-bold text-slate-800">
+          Welcome, <span id="headName">User</span>
+        </h1>
+
+        <p class="mt-2 text-sm text-slate-500">
+          Manage your income and expenses in one place.
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <a
+          href="./income.html"
+          class="rounded-lg bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700"
+        >
+          + Add Income
+        </a>
+
+        <a
+          href="./expense.html"
+          class="rounded-lg bg-rose-600 px-4 py-3 text-sm font-semibold text-white hover:bg-rose-700"
+        >
+          + Add Expense
+        </a>
+      </div>
+    </div>
+
+    <!-- Total Cards -->
+    <div class="grid gap-5 md:grid-cols-3">
+      <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">Total Income</p>
+
+        <h2 id="totalIncome" class="mt-3 text-3xl font-bold text-emerald-600">
+          ₹0
+        </h2>
+
+        <p class="mt-2 text-xs text-slate-400">
+          All money received
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <p class="text-sm font-medium text-slate-500">Total Expenses</p>
+
+        <h2 id="totalExpense" class="mt-3 text-3xl font-bold text-rose-600">
+          ₹0
+        </h2>
+
+        <p class="mt-2 text-xs text-slate-400">
+          All money spent
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-indigo-600 p-6 text-white shadow-sm">
+        <p class="text-sm font-medium text-indigo-100">Remaining Balance</p>
+
+        <h2 id="balance" class="mt-3 text-3xl font-bold">
+          ₹0
+        </h2>
+
+        <p class="mt-2 text-xs text-indigo-100">
+          Income minus expenses
+        </p>
+      </div>
+    </div>
+
+    <!-- Transaction List -->
+    <div class="mt-7 rounded-2xl bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-800">Recent Transactions</h2>
+          <p class="mt-1 text-sm text-slate-500">
+            Your latest income and expense records.
+          </p>
+        </div>
+
+        <div class="flex gap-5">
+           <a href="history.html" class="text-sm  font-semibold text-indigo-600 hover:text-indigo-800">
+          View All
+        </a>
+
+        <a href="" class="text-sm font-semibold text-red-600 hover:text-indigo-800">
+          delete
+        </a>
+        </div>
+
+       
+      </div>
+
+      <!-- JavaScript will show transactions here -->
+      <div id="transactionList" class="mt-5 space-y-3">
+        <p class="py-5 text-center text-sm text-slate-500">
+          No transactions added yet.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+
+<script>
+  // Get logged-in user's email
+  let currentUserEmail = localStorage.getItem("currentUserEmail");
+
+  // Get logged-in user's full data
+  let person = JSON.parse(localStorage.getItem(currentUserEmail));
+
+  // If no user data is found, go to login
+  if (person === null) {
+    window.location.href = "login.html";
+  } else {
+    // Create empty transaction array if needed
+    if (person.transactions === undefined) {
+      person.transactions = [];
+    }
+
+    // Show logged-in user's name
+    document.getElementById("headName").innerText = person.username;
+
+    // Start income total from zero
+    let totalIncome = 0;
+
+    // Add every income transaction
+    for (let item of person.transactions) {
+      if (item.type === "income") {
+        totalIncome = totalIncome + item.amount;
+      }
+    }
+
+    // Show income total
+    document.getElementById("totalIncome").innerText = "₹" + totalIncome;
+
+
+     // Start expense total from zero
+     let totalExpense=0;
+
+       // Add every expense transaction
+       for(let item of person.transactions){
+        if(item.type=="expense"){
+          totalExpense = totalExpense + item.amount;
+        }
+       }
+
+       // Show expense total
+       document.getElementById('totalExpense').innerText = "₹" + totalExpense;
+
+
+
+       // Calculate remaining balance
+let remainingBalance = totalIncome - totalExpense;
+
+// Show balance on dashboard
+document.getElementById("balance").innerText = "₹" + remainingBalance;
+
+
+
+
+
+    
+
+// Get transaction list box
+let transactionList = document.getElementById("transactionList");
+
+// Clear old content
+transactionList.innerHTML = "";
+
+// Check if no transactions exist
+if (person.transactions.length === 0) {
+  transactionList.innerHTML = "<p>No transactions added yet.</p>";
+} else {
+  // Show every transaction
+  for (let item of person.transactions) {
+    transactionList.innerHTML += `
+      <div class="flex items-center justify-between rounded-lg border border-slate-200 p-4">
+        <div class="flex gap-2">
+          <h3 class="font-semibold text-slate-800">
+            ${item.category}
+          </h3>
+
+           <h3 class="font-semibold text-slate-800">
+            ${item.description}
+          </h3>
+
+            <h3 class="font-semibold text-slate-800">
+            ${item.type}
+          </h3>
+           
+          <p class="text-sm mt-1 text-slate-500">
+            ${item.date}
+          </p>
+        </div>
+
+        <p class=" flex font-bold gap-2">
+          ₹${item.amount}
+
+          <button onclick="deleteTransaction(${item.id})"> <i class="fa-solid fa-trash" style="color: rgb(255, 59, 59);"></i> </button>
+
+        </p>
+      </div>
+    `;
+  }
+}
+
+function deleteTransaction(id){
+
+ // Create a new list without the selected transaction
+  let newTransactions = [];
+
+  for (let item of person.transactions) {
+    if (item.id !== id) {
+      newTransactions.push(item);
+    }
+  }
+
+  // Replace old transactions with new list
+  person.transactions = newTransactions;
+
+  // Save updated user data
+  localStorage.setItem(currentUserEmail, JSON.stringify(person));
+
+  // Reload dashboard
+  window.location.reload();
+
+}
+
+
+  }
+</script>
+
+
+
+
+<!-- flowbite -->
+ <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+</body>
+</html>

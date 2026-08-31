@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transaction History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+    <!-- Transaction List -->
+    <div class="mt-7 rounded-2xl bg-white p-6 shadow-sm">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-800">Recent Transactions</h2>
+          <p class="mt-1 text-sm text-slate-500">
+            Your latest income and expense records.
+          </p>
+        </div>
+
+        <div class="flex gap-5">
+           <a href="history.html" class="text-sm  font-semibold text-indigo-600 hover:text-indigo-800">
+          View All
+        </a>
+
+        <a href="" class="text-sm font-semibold text-red-600 hover:text-indigo-800">
+          delete
+        </a>
+        </div>
+
+       
+      </div>
+
+      <!-- JavaScript will show transactions here -->
+      <div id="transactionList" class="mt-5 space-y-3">
+        <p class="py-5 text-center text-sm text-slate-500">
+          No transactions added yet.
+        </p>
+      </div>
+
+      
+    </div>
+
+  <div>
+      <a
+      href="./dashboard.html"class="text-sm m-5 font-semibold text-indigo-600 hover:text-indigo-800">
+      ← Back to Dashboard
+    </a>
+  </div>
+
+    <script>
+       // Get logged-in user's email
+  let currentUserEmail = localStorage.getItem("currentUserEmail");
+
+  // Get logged-in user's full data
+  let person = JSON.parse(localStorage.getItem(currentUserEmail));
+
+
+  
+// Get transaction list box
+let transactionList = document.getElementById("transactionList");
+
+// Clear old content
+transactionList.innerHTML = "";
+
+// Check if no transactions exist
+if (person.transactions.length === 0) {
+  transactionList.innerHTML = "<p>No transactions added yet.</p>";
+} else {
+  // Show every transaction
+  for (let item of person.transactions) {
+    transactionList.innerHTML += `
+      <div class="flex items-center justify-between rounded-lg border border-slate-200 p-4">
+        <div class="flex gap-2">
+          <h3 class="font-semibold text-slate-800">
+            ${item.category}
+          </h3>
+
+           <h3 class="font-semibold text-slate-800">
+            ${item.description}
+          </h3>
+
+            <h3 class="font-semibold text-slate-800">
+            ${item.type}
+          </h3>
+           
+          <p class="text-sm mt-1 text-slate-500">
+            ${item.date}
+          </p>
+        </div>
+
+        <p class=" flex font-bold gap-2">
+          ₹${item.amount}
+
+          <button onclick="deleteTransaction(${item.id})"> <i class="fa-solid fa-trash" style="color: rgb(255, 59, 59);"></i> </button>
+
+        </p>
+      </div>
+    `;
+  }
+
+
+  
+function deleteTransaction(id){
+
+ // Create a new list without the selected transaction
+  let newTransactions = [];
+
+  for (let item of person.transactions) {
+    if (item.id !== id) {
+      newTransactions.push(item);
+    }
+  }
+
+  // Replace old transactions with new list
+  person.transactions = newTransactions;
+
+  // Save updated user data
+  localStorage.setItem(currentUserEmail, JSON.stringify(person));
+
+  // Reload dashboard
+  window.location.reload();
+
+}
+}
+    </script>
+  
+</body>
+</html>

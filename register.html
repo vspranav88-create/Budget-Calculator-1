@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+     <!-- script file -->
+     <script src="./script.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon"
+        href="https://listimg.pinclipart.com/picdir/s/499-4998359_leaves-clipart-green-tea-leaf-leaves-green-tea.png"
+        type="image/x-icon">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-100 via-emerald-50 to-cyan-100 text-slate-800">
+  <main class="min-h-screen flex items-center justify-center px-4 py-10">
+    <section class="w-full max-w-lg">
+      <div class="overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-200/70 ring-1 ring-white/60">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-8 py-8 text-white text-center">
+        
+          <h1 class="text-3xl font-bold tracking-tight">Create your account</h1>
+          <p class="mt-2 text-sm text-white/85">
+            Join BudgetWise and start managing your money smarter.
+          </p>
+        </div>
+
+        <div class="p-8 sm:p-10">
+          <form action="#" method="POST" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="mb-2 block text-sm font-medium text-slate-700">
+                  Full name
+                </label>
+                <input
+                  id="personname"
+                  name="name"
+                  type="text"
+                  placeholder="Enter your full name"
+                  required
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                />
+              </div>
+
+              <div>
+                <label for="phone" class="mb-2 block text-sm font-medium text-slate-700">
+                  Phone number
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  placeholder="Enter phone number"
+                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="mb-2 block text-sm font-medium text-slate-700">
+                Email address
+              </label>
+              <input
+                id="email"
+                name="useremail"
+                type="email"
+                placeholder="you@example.com"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+              />
+            </div>
+
+            <div>
+              <label for="password" class="mb-2 block text-sm font-medium text-slate-700">
+                Password
+              </label>
+              <input
+                id="password"
+                name="userpass"
+                type="password"
+                placeholder="Create a strong password"
+                required
+                minlength=""
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+              />
+              <p class="mt-2 text-xs text-slate-500">
+                Use at least 8 characters.
+              </p>
+            </div>
+
+            
+
+            
+          </form>
+          <button
+              onclick="register1()"
+              type="submit"
+              class="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-200 transition hover:from-emerald-700 hover:to-teal-700 focus:outline-none focus:ring-4 focus:ring-emerald-200 active:scale-[0.99]"
+            >
+              Create account
+            </button>
+
+          <p class="mt-7 text-center text-sm text-slate-600">
+            Already have an account?
+            <a href="#" class="font-semibold text-emerald-600 hover:text-emerald-700">
+              Sign in
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+     <!-- script file -->
+     <script src="./script.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon"
+        href="https://listimg.pinclipart.com/picdir/s/499-4998359_leaves-clipart-green-tea-leaf-leaves-green-tea.png"
+        type="image/x-icon">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-100 via-emerald-50 to-cyan-100 text-slate-800">
+  <main class="flex min-h-screen items-center justify-center px-4 py-10">
+    <section class="w-full max-w-md">
+      <div class="overflow-hidden rounded-2xl bg-white shadow-2xl shadow-slate-200/70 ring-1 ring-white/60">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-8 py-8 text-center text-white">
+          <h1 class="text-3xl font-bold tracking-tight">
+            Welcome back
+          </h1>
+
+          <p class="mt-2 text-sm text-white/85">
+            Sign in to continue to your account.
+          </p>
+        </div>
+
+        <div class="p-8 sm:p-10">
+          <form action="#" method="POST" class="space-y-5">
+            <div>
+              <label for="email" class="mb-2 block text-sm font-medium text-slate-700">
+                Email address
+              </label>
+
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+              />
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-center justify-between">
+                <label for="password" class="text-sm font-medium text-slate-700">
+                  Password
+                </label>
+
+                <a href="#" class="text-sm font-medium text-emerald-600 hover:text-emerald-700">
+                  Forgot password?
+                </a>
+              </div>
+
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+              />
+            </div>
+            
+          </form>
+
+          <button onclick="login()" type="submit" class="w-full mt-5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-200 transition hover:from-emerald-700 hover:to-teal-700 focus:outline-none focus:ring-4 focus:ring-emerald-200 active:scale-[0.99]">
+              Sign in
+            </button>
+
+          <p class="mt-7 text-center text-sm text-slate-600">
+            New here?
+            <a href="#" class="font-semibold text-emerald-600 hover:text-emerald-700">
+              Create an account
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

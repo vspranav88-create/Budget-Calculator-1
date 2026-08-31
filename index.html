@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Calculator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 text-2xl font-extrabold text-slate-900">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 flex items-center justify-center text-white">
+          <i class="fa-solid fa-calculator"></i>
+        </div>
+        <span>BudgetWise</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-slate-600 font-medium">
+        <a href="#calculator" class="hover:text-emerald-600">Calculator</a>
+        <a href="#features" class="hover:text-emerald-600">Features</a>
+        <a href="#faq" class="hover:text-emerald-600">FAQ</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="./login.html" class="px-4 py-2 rounded-lg border border-slate-300 hover:border-slate-400">Login</a>
+        <a href="./register.html" class="px-4 py-2 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="relative overflow-hidden min-h-[90vh] flex items-center">
+  <div class="absolute inset-0 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700"></div>
+  <div class="absolute inset-0 opacity-15 bg-[radial-gradient(circle_at_top_right,white,transparent_35%)]"></div>
+
+  <div class="relative max-w-4xl mx-auto px-5 py-24 text-center text-white">
+    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 border border-white/20 text-sm">
+      <i class="fa-solid fa-wallet"></i> Smart monthly budgeting
+    </span>
+
+    <h1 class="mt-6 text-4xl md:text-6xl font-black leading-tight">
+   budget calculator
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl text-white/85 max-w-2xl mx-auto">
+      Track income, expenses, and savings in one place. Build a monthly plan that helps you spend wisely and save consistently.
+    </p>
+
+    <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+      <a href="./register.html" class="px-6 py-3 rounded-xl bg-white text-emerald-700 font-semibold hover:bg-slate-100">
+        Start Calculating
+      </a>
+      <a href="#features" class="px-6 py-3 rounded-xl border border-white/30 bg-white/10 text-white font-semibold hover:bg-white/15">
+        View Features
+      </a>
+    </div>
+  </div>
+</section>
+
+  <section id="features" class="py-20 px-5">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-center text-4xl font-bold mb-12">Why use BudgetWise</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
+          <i class="fa-solid fa-wallet text-3xl text-emerald-600 mb-4"></i>
+          <h3 class="text-xl font-bold mb-3">Track spending</h3>
+          <p class="text-slate-600 leading-7">See where your money goes each month and identify areas where you can save more.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
+          <i class="fa-solid fa-bullseye text-3xl text-teal-600 mb-4"></i>
+          <h3 class="text-xl font-bold mb-3">Set goals</h3>
+          <p class="text-slate-600 leading-7">Create savings targets for travel, emergencies, education, or future investments.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition">
+          <i class="fa-solid fa-shield-halved text-3xl text-cyan-600 mb-4"></i>
+          <h3 class="text-xl font-bold mb-3">Stay secure</h3>
+          <p class="text-slate-600 leading-7">A clean, simple interface helps users focus on planning without distractions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="max-w-5xl mx-auto px-5 py-10">
+    <h2 class="text-center text-4xl font-bold mb-10">FAQ</h2>
+    <div class="space-y-3">
+      <div class="border rounded-xl overflow-hidden bg-white">
+        <button class="faq-button w-full flex justify-between items-center p-5 bg-slate-50 font-semibold">
+          <span>How does the budget calculator work?</span>
+          <i class="fa-solid fa-chevron-down faq-icon"></i>
+        </button>
+        <div class="faq-content p-5 hidden text-slate-600">
+          Enter your monthly income and expenses to see your remaining balance and savings capacity.
+        </div>
+      </div>
+      <div class="border rounded-xl overflow-hidden bg-white">
+        <button class="faq-button w-full flex justify-between items-center p-5 bg-slate-50 font-semibold">
+          <span>Can I use it on mobile?</span>
+          <i class="fa-solid fa-chevron-down faq-icon"></i>
+        </button>
+        <div class="faq-content p-5 hidden text-slate-600">
+          Yes, the layout is fully responsive and works well on phones, tablets, and desktops.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-900 text-slate-300 mt-16">
+    <div class="max-w-7xl mx-auto px-5 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 BudgetWise. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-white">Privacy</a>
+        <a href="#" class="hover:text-white">Terms</a>
+        <a href="#" class="hover:text-white">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
